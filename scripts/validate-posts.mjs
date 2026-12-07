@@ -7,8 +7,6 @@ const POSTS_DIR = path.join(ROOT_DIR, "content/posts");
 const POSTS_EN_DIR = path.join(ROOT_DIR, "content/en/posts");
 const CYCLING_DIR = path.join(ROOT_DIR, "content/cycling");
 const CYCLING_EN_DIR = path.join(ROOT_DIR, "content/en/cycling");
-const LEARNING_DIR = path.join(ROOT_DIR, "content/learning");
-const LEARNING_EN_DIR = path.join(ROOT_DIR, "content/en/learning");
 const PUBLIC_DIR = path.join(ROOT_DIR, "public");
 
 const SUPPORTED_LOCALES = new Set(["zh-CN", "en-US"]);
@@ -584,43 +582,6 @@ function validateCyclingFrontmatter(data, filePath, expectedLocale) {
   return errors;
 }
 
-function validateLearningFrontmatter(data, filePath, expectedLocale) {
-  const errors = [];
-
-  if (!isRecord(data)) {
-    return ["frontmatter must be an object."];
-  }
-
-  validateContentIdentity(data, expectedLocale, errors);
-  validateRequiredTextFields(data, ["title", "excerpt", "date"], errors);
-
-  if (errors.length > 0) {
-    return errors;
-  }
-
-  const date = data.date.trim();
-  if (!isValidDate(date)) {
-    errors.push(`"date" must be a valid calendar date in YYYY-MM-DD format.`);
-  }
-
-  if (data.coverImage != null) {
-    if (typeof data.coverImage !== "string" || data.coverImage.trim().length === 0) {
-      errors.push(`"coverImage" must be a non-empty string when provided.`);
-    } else {
-      const coverImage = data.coverImage.trim();
-      if (coverImage.startsWith("/")) {
-        validateLocalPublicAsset(coverImage, "coverImage", filePath, errors);
-      } else if (!HTTP_FORMAT.test(coverImage)) {
-        errors.push(`"coverImage" must be a local "/..." path or http(s) URL.`);
-      }
-    }
-  }
-
-  validateOptionalStringArray(data.tags, "tags", errors, { unique: true });
-
-  return errors;
-}
-
 // Draft markers like "[待补充：...]" or "[To update: ...]" render verbatim to readers.
 const BODY_PLACEHOLDER_FORMAT = /\[(?:待补充|待补|TODO|TBD|To update)\s*[:：]/i;
 // Body images pointing at original uploads instead of /optimized/ derivatives.
@@ -756,12 +717,8 @@ function main() {
     ...toContentRecords(listContentFiles(CYCLING_DIR), "zh-CN"),
     ...toContentRecords(listContentFiles(CYCLING_EN_DIR), "en-US"),
   ];
-  const learningFiles = [
-    ...toContentRecords(listContentFiles(LEARNING_DIR), "zh-CN"),
-    ...toContentRecords(listContentFiles(LEARNING_EN_DIR), "en-US"),
-  ];
 
-  if (postFiles.length === 0 && cyclingFiles.length === 0 && learningFiles.length === 0) {
+  if (postFiles.length === 0 && cyclingFiles.length === 0) {
     console.log("[validate-posts] No content files found. Skipping.");
     return;
   }
@@ -769,7 +726,6 @@ function main() {
   const results = [
     validateFiles(postFiles, validateFrontmatter),
     validateFiles(cyclingFiles, validateCyclingFrontmatter),
-    validateFiles(learningFiles, validateLearningFrontmatter),
   ];
   const errorsByFile = results.flatMap((result) => result.errorsByFile);
   const originalImageFiles = results.flatMap((result) => result.originalImageFiles);
@@ -798,7 +754,7 @@ function main() {
   }
 
   console.log(
-    `[validate-posts] OK (${postFiles.length} posts, ${cyclingFiles.length} cycling entries, ${learningFiles.length} learning entries validated).`,
+    `[validate-posts] OK (${postFiles.length} posts, ${cyclingFiles.length} cycling entries validated).`,
   );
 }
 

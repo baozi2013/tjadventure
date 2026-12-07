@@ -35,7 +35,6 @@ export default async function StatsPage({ params }: PageProps) {
     { label: t("totalCyclingRides"), value: numberFormat.format(stats.totalCyclingRides) },
     { label: t("totalDistance"), value: t("milesValue", { value: numberFormat.format(stats.totalDistanceMiles) }) },
     { label: t("totalElevation"), value: t("feetValue", { value: numberFormat.format(stats.totalElevationFeet) }) },
-    { label: t("totalLearningEntries"), value: numberFormat.format(stats.totalLearningEntries) },
   ];
 
   return (

@@ -33,7 +33,6 @@ const nextConfig: NextConfig = {
       { pathname: "/trips/**" },
       { pathname: "/optimized/**" },
       { pathname: "/about/**" },
-      { pathname: "/learning/**" },
       { pathname: "/gears/**" },
     ],
     remotePatterns: [

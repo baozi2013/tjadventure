@@ -1,6 +1,5 @@
 import { getCyclingSearchIndex } from "@/lib/cycling";
 import { DEFAULT_CONTENT_LOCALE } from "@/lib/content-locale";
-import { getLearningSearchIndex } from "@/lib/learning";
 import { getSearchIndex } from "@/lib/posts";
 import type { Locale } from "@/i18n/routing";
 import type { SearchIndexEntry } from "@/types/search";
@@ -9,7 +8,6 @@ export function getAllSearchEntries(locale: Locale = DEFAULT_CONTENT_LOCALE): Se
   return [
     ...getSearchIndex(locale),
     ...getCyclingSearchIndex(locale),
-    ...getLearningSearchIndex(locale),
   ];
 }
 

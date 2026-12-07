@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { buildRssFeed, createRssResponse } from "@/lib/rss";
 import { getAllPosts } from "@/lib/posts";
 import { getAllCyclingEntries } from "@/lib/cycling";
-import { getAllLearningEntries } from "@/lib/learning";
 
 function countItemTags(xml: string) {
   return xml.match(/<item>/g)?.length ?? 0;
@@ -19,10 +18,10 @@ describe("buildRssFeed", () => {
     expect(xml.trim().endsWith("</rss>")).toBe(true);
   });
 
-  it("includes one <item> per post, cycling entry, and learning entry", () => {
+  it("includes one <item> per post and cycling entry", () => {
     const xml = buildRssFeed("zh-CN");
     const expectedCount =
-      getAllPosts("zh-CN").length + getAllCyclingEntries("zh-CN").length + getAllLearningEntries("zh-CN").length;
+      getAllPosts("zh-CN").length + getAllCyclingEntries("zh-CN").length;
 
     expect(countItemTags(xml)).toBe(expectedCount);
   });

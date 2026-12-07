@@ -11,7 +11,6 @@ const NAV_ITEMS = [
   { href: "/trips", labelKey: "trips", key: "trips" },
   { href: "/map", labelKey: "map", key: "map" },
   { href: "/cycling", labelKey: "cycling", key: "cycling" },
-  { href: "/learning", labelKey: "learning", key: "learning" },
   { href: "/tags", labelKey: "tags", key: "tags" },
   { href: "/stats", labelKey: "stats", key: "stats" },
   { href: "/search", labelKey: "search", key: "search" },

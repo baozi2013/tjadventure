@@ -9,7 +9,7 @@ const cache = new Map<string, CacheEntry<unknown>>();
 
 // Content files only change between deploys (or live edits during `next dev`), so a
 // module-level cache keyed by mtime avoids re-parsing every MDX file on every call
-// to getAllPosts/getAllCyclingEntries/getAllLearningEntries while still picking up edits.
+// to getAllPosts/getAllCyclingEntries while still picking up edits.
 export function readFileWithMtimeCache<T>(fullPath: string, compute: () => T): T {
   const mtimeMs = fs.statSync(fullPath).mtimeMs;
   const cached = cache.get(fullPath);

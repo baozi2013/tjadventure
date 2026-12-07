@@ -1,5 +1,4 @@
 import { getAllCyclingEntries } from "@/lib/cycling";
-import { getAllLearningEntries } from "@/lib/learning";
 import { getAllPosts } from "@/lib/posts";
 import { DEFAULT_DESCRIPTIONS, SITE_NAME, getAbsoluteUrl } from "@/lib/metadata";
 import { getLocalizedPathname, type Locale } from "@/i18n/routing";
@@ -16,9 +15,7 @@ function escapeXml(value: string) {
 export function buildRssFeed(locale: Locale) {
   const posts = getAllPosts(locale);
   const cyclingEntries = getAllCyclingEntries(locale);
-  const learningEntries = getAllLearningEntries(locale);
   const cyclingCategoryLabel = locale === "en-US" ? "Cycling" : "骑行";
-  const learningCategoryLabel = locale === "en-US" ? "Learning · Godot" : "学习记录 · Godot";
   const siteUrl = getAbsoluteUrl(getLocalizedPathname("/", locale));
   const rssPathname = locale === "en-US" ? "/en/rss.xml" : "/rss.xml";
   const rssUrl = getAbsoluteUrl(rssPathname);
@@ -37,13 +34,6 @@ export function buildRssFeed(locale: Locale) {
       date: entry.rideDate,
       excerpt: entry.excerpt,
       category: `${entry.location.region} · ${cyclingCategoryLabel}`,
-    })),
-    ...learningEntries.map((entry) => ({
-      title: entry.title,
-      url: getAbsoluteUrl(getLocalizedPathname(`/learning/${entry.slug}`, locale)),
-      date: entry.date,
-      excerpt: entry.excerpt,
-      category: learningCategoryLabel,
     })),
   ].sort((a, b) => +new Date(b.date) - +new Date(a.date));
 

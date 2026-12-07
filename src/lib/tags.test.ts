@@ -2,13 +2,12 @@ import { describe, expect, it } from "vitest";
 import { getAllSearchEntries, getAllTags, getEntriesByTag } from "@/lib/tags";
 import { getSearchIndex } from "@/lib/posts";
 import { getCyclingSearchIndex } from "@/lib/cycling";
-import { getLearningSearchIndex } from "@/lib/learning";
 
 describe("getAllSearchEntries", () => {
-  it("combines posts, cycling, and learning entries", () => {
+  it("combines posts and cycling entries", () => {
     const entries = getAllSearchEntries("zh-CN");
     const expectedCount =
-      getSearchIndex("zh-CN").length + getCyclingSearchIndex("zh-CN").length + getLearningSearchIndex("zh-CN").length;
+      getSearchIndex("zh-CN").length + getCyclingSearchIndex("zh-CN").length;
 
     expect(entries.length).toBe(expectedCount);
   });
