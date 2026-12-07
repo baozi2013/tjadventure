@@ -344,17 +344,6 @@ export function getSearchIndex(locale: Locale = DEFAULT_CONTENT_LOCALE): SearchI
       const headings = post.headings.map((heading) => heading.text);
       const locations = post.locations.map((location) => normalizeText(`${location.name} ${location.note ?? ""}`));
       const tags = post.frontmatter.tags ?? [];
-      const searchText = normalizeText(
-        [
-          post.frontmatter.title,
-          post.frontmatter.excerpt,
-          post.frontmatter.category,
-          tags.join(" "),
-          headings.join(" "),
-          locations.join(" "),
-          body,
-        ].join(" ").toLowerCase(),
-      );
 
       return {
         slug: post.slug,
@@ -372,7 +361,6 @@ export function getSearchIndex(locale: Locale = DEFAULT_CONTENT_LOCALE): SearchI
         headings,
         locations,
         body,
-        searchText,
       };
     })
     .sort(sortByDate);

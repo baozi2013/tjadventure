@@ -16,5 +16,4 @@ export type SearchIndexEntry = {
   headings: string[];
   locations: string[];
   body: string;
-  searchText: string;
 };

@@ -9,7 +9,6 @@ import {
   extractPlainText,
   isObjectRecord,
   makeFrontmatterFail,
-  normalizeText,
   readLocale,
   readOptionalLocale,
   readOptionalStringArray,
@@ -163,9 +162,6 @@ export function getLearningSearchIndex(locale: Locale = DEFAULT_CONTENT_LOCALE):
       const headings = entry.headings.map((heading) => heading.text);
       const tags = entry.tags ?? [];
       const body = extractPlainText(entry.content);
-      const searchText = normalizeText(
-        [entry.title, entry.excerpt, tags.join(" "), headings.join(" "), body].join(" ").toLowerCase(),
-      );
 
       return {
         slug: entry.slug,
@@ -183,7 +179,6 @@ export function getLearningSearchIndex(locale: Locale = DEFAULT_CONTENT_LOCALE):
         headings,
         locations: [],
         body,
-        searchText,
       };
     })
     .sort(sortByDate);

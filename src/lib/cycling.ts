@@ -409,20 +409,9 @@ export function getCyclingSearchIndex(locale: Locale = DEFAULT_CONTENT_LOCALE): 
       const labels = CYCLING_SEARCH_LABELS[locale];
       const category = `${entry.location.region} · ${labels.category}`;
       const rideLabel = labels.rideTypes[entry.rideType];
-      const searchText = normalizeText(
-        [
-          entry.title,
-          entry.excerpt,
-          category,
-          rideLabel,
-          stats,
-          tags.join(" "),
-          headings.join(" "),
-          locations.join(" "),
-          (entry.logistics ?? []).join(" "),
-          (entry.notes ?? []).join(" "),
-          body,
-        ].join(" ").toLowerCase(),
+      // Ride stats, logistics and notes are only searchable through body.
+      const searchableBody = normalizeText(
+        [rideLabel, stats, (entry.logistics ?? []).join(" "), (entry.notes ?? []).join(" "), body].join(" "),
       );
 
       return {
@@ -440,8 +429,7 @@ export function getCyclingSearchIndex(locale: Locale = DEFAULT_CONTENT_LOCALE): 
         tags,
         headings,
         locations,
-        body,
-        searchText,
+        body: searchableBody,
       };
     })
     .sort((a, b) => +new Date(b.date) - +new Date(a.date));
