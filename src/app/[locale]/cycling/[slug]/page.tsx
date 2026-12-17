@@ -11,6 +11,8 @@ import { getAllCyclingEntries, getCyclingEntryBySlug, getCyclingLanguageAlternat
 import { createPageMetadata } from "@/lib/metadata";
 import { mdxComponents } from "@/components/mdx-components";
 import { SiteNav } from "@/components/site-nav";
+import { JsonLd } from "@/components/json-ld";
+import { buildArticleJsonLd } from "@/lib/structured-data";
 import type { CyclingEntry } from "@/types/cycling";
 import type { TripLocation } from "@/types/posts";
 import { getPairedPostForCyclingSlug } from "@/lib/content-pairings";
@@ -207,6 +209,20 @@ export default async function CyclingDetailPage({ params }: Params) {
   return (
     <main className="mx-auto min-h-screen w-full max-w-6xl px-5 pb-20 pt-10 sm:px-8 lg:px-10">
       <SiteNav current="cycling" />
+      <JsonLd
+        data={buildArticleJsonLd({
+          locale,
+          pathname: `/cycling/${slug}`,
+          title: entry.title,
+          description: entry.excerpt,
+          date: entry.rideDate,
+          image: entry.coverImage,
+          tags: entry.tags,
+          section: rideTypeLabels[entry.rideType],
+          homeLabel: t("home"),
+          breadcrumbs: [{ name: t("cycling"), pathname: "/cycling" }],
+        })}
+      />
 
       <nav className="mb-5 flex flex-wrap items-center gap-2 text-sm text-neutral-500">
         <Link href="/" className="hover:text-neutral-900 dark:hover:text-white">

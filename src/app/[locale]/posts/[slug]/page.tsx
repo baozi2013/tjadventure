@@ -22,6 +22,8 @@ import { getPairedCyclingEntryForPostSlug } from "@/lib/content-pairings";
 import { StoryRideSwitch } from "@/components/story-ride-switch";
 import { PostCard } from "@/components/post-card";
 import { SiteNav } from "@/components/site-nav";
+import { JsonLd } from "@/components/json-ld";
+import { buildArticleJsonLd } from "@/lib/structured-data";
 import { routing } from "@/i18n/routing";
 import { resolveLocale } from "@/i18n/locale";
 
@@ -107,6 +109,20 @@ export default async function PostDetail({ params }: Params) {
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-20 pt-8 sm:px-8 lg:px-10">
       <SiteNav current="trips" />
+      <JsonLd
+        data={buildArticleJsonLd({
+          locale,
+          pathname: `/posts/${slug}`,
+          title: post.frontmatter.title,
+          description: post.frontmatter.excerpt,
+          date: post.frontmatter.date,
+          image: post.frontmatter.coverImage,
+          tags: post.frontmatter.tags,
+          section: post.frontmatter.category,
+          homeLabel: t("home"),
+          breadcrumbs: [{ name: t("trips"), pathname: "/trips" }],
+        })}
+      />
 
       <nav className="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
         <Link href="/" className="hover:text-neutral-900 dark:hover:text-white">{t("home")}</Link>

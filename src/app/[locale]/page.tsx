@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/json-ld";
+import { buildWebSiteJsonLd } from "@/lib/structured-data";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -48,6 +50,7 @@ export default async function Home({ params }: PageProps) {
   return (
     <main className="mx-auto min-h-screen w-full max-w-6xl px-5 pb-20 pt-10 sm:px-8 lg:px-10">
       <SiteNav current="home" />
+      <JsonLd data={buildWebSiteJsonLd(locale)} />
 
       <header className="mb-10 overflow-hidden rounded-[2rem] border border-black/10 bg-white p-7 shadow-sm dark:border-white/10 dark:bg-neutral-950 sm:p-9">
         <p className="text-xs tracking-[0.2em] text-neutral-500">{t("eyebrow")}</p>
