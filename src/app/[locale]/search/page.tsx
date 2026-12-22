@@ -33,24 +33,31 @@ export default async function SearchPage({ params }: PageProps) {
   const locale = await resolveLocale(params);
   setRequestLocale(locale);
 
+  const t = await getTranslations({ locale, namespace: "Search" });
+
   return (
     <main className="mx-auto min-h-screen w-full max-w-6xl px-5 pb-20 pt-10 sm:px-8 lg:px-10">
       <SiteNav current="search" />
-      <Suspense fallback={<SearchExperienceFallback />}>
+      <Suspense
+        fallback={<SearchExperienceFallback eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />}
+      >
         <SearchExperience />
       </Suspense>
     </main>
   );
 }
 
-function SearchExperienceFallback() {
+// Server-rendered stand-in until the client search loads: real heading and intro
+// (so the page has an <h1> without JavaScript), skeleton for the interactive parts.
+function SearchExperienceFallback({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
   return (
     <section>
       <div className="rounded-[2rem] border border-black/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-neutral-950 sm:p-8">
-        <div className="h-4 w-20 animate-pulse rounded-full bg-neutral-200 dark:bg-neutral-800" />
-        <div className="mt-4 h-10 w-2/3 animate-pulse rounded-full bg-neutral-200 dark:bg-neutral-800" />
-        <div className="mt-3 h-4 w-full animate-pulse rounded-full bg-neutral-200 dark:bg-neutral-800" />
-        <div className="mt-2 h-4 w-5/6 animate-pulse rounded-full bg-neutral-200 dark:bg-neutral-800" />
+        <div className="max-w-2xl">
+          <p className="text-xs uppercase tracking-[0.2em] text-neutral-500">{eyebrow}</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+          <p className="mt-3 text-sm leading-7 text-neutral-600 dark:text-neutral-300 sm:text-base">{intro}</p>
+        </div>
         <div className="mt-6 h-12 animate-pulse rounded-2xl bg-neutral-200 dark:bg-neutral-800" />
       </div>
     </section>

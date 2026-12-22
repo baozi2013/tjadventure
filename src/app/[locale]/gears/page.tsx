@@ -32,6 +32,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
+// The page already has its own <h1>; shift each gear file's headings down a level
+// so "# Camping Gear" becomes a section heading instead of a second page title.
+const gearComponents = {
+  ...mdxComponents,
+  h1: (props: React.ComponentProps<"h2">) => <h2 {...props} />,
+  h2: (props: React.ComponentProps<"h3">) => <h3 {...props} />,
+};
+
 async function renderGearMarkdown(fileName: string, locale: Locale, missingTitle: string, missingDescription: string) {
   const fullPath = getLocalizedContentPath(GEARS_DIR, GEARS_EN_DIR, fileName, locale);
   const source = fs.existsSync(fullPath)
@@ -40,7 +48,7 @@ async function renderGearMarkdown(fileName: string, locale: Locale, missingTitle
 
   const { content } = await compileMDX({
     source,
-    components: mdxComponents,
+    components: gearComponents,
     options: {
       mdxOptions: {
         remarkPlugins: [remarkGfm],
